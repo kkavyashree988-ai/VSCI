@@ -1,91 +1,40 @@
 # xDFAI for Video Source Camera Identification (VSCI)
 
-## 1. Overview
+## 1. Project Overview
 
-This repository contains the explainability and analysis component for Video Source Camera Identification (VSCI).
+This directory contains the implementation for extracting and analysing SHAP explanations for Video Source Camera Identification (VSCI).
 
-The project uses SHAP (SHapley Additive exPlanations) to understand why a deep learning model predicts a particular camera model from video frames.
+The purpose of this project is to understand how a trained deep learning model identifies the source camera model from video frames.
 
-The implementation supports:
+The explainability pipeline uses SHAP (SHapley Additive exPlanations) to investigate the features influencing camera identification predictions.
+
+### Main functionalities
 
 - SHAP explanation extraction.
 - SHAP explanation verification.
 - SHAP variance analysis.
 - Content dependency analysis.
-- Top-K SHAP analysis.
-- SHAP consistency analysis.
-- Analysis of explanations generated from camera identification models.
+- Top-K SHAP feature analysis.
+- Top-K SHAP consistency analysis.
+- Explanation analysis for ResNet and MobileNet models.
 
-The goal is to make camera identification predictions more interpretable and investigate whether the model relies on meaningful camera-related features.
+## 2. Prerequisites
 
-## 2. Project Workflow
+Before running the project, prepare the dataset, trained model and Python environment.
 
-The complete workflow consists of the following stages:
+### 2.1 Dataset Download
 
-1. Prepare the QUFVD dataset.
-2. Train the VSCI classification model.
-3. Select a trained model checkpoint.
-4. Configure the model and dataset paths.
-5. Extract SHAP explanations.
-6. Analyse the generated explanations.
-7. Examine the resulting visualisations and analysis files.
+Download the QUFVD dataset from the following source:
 
-**Important:** This folder contains the explainability and analysis implementation. Model training must be performed using the VSCI training project before running SHAP extraction.
+- [QUFVD Dataset](https://www.dropbox.com/scl/fo/e1n8g65ramymnla23mbkm/AFPTuMSkZooxv7tFAqsKmOA?rlkey=ygtdptoe0zutih2umnle6ands&e=1&dl=0)
+- [IFrameForEvalution20Class Dataset](https://www.dropbox.com/scl/fo/e1n8g65ramymnla23mbkm/ACqbp0Z20nuQ8Y6vmWJoOng/IFrameForEvalution20Class?dl=0&rlkey=ygtdptoe0zutih2umnle6ands&subfolder_nav_tracking=1)
 
-## 3. Requirements
+For this workflow, the I-frame dataset is used.
 
-### Software requirements
-
-- Python 3.10 or compatible version.
-- TensorFlow.
-- Keras.
-- NumPy.
-- Pandas.
-- SciPy.
-- Scikit-learn.
-- Matplotlib.
-- Seaborn.
-- Pillow.
-- OpenCV.
-- SHAP.
-- FFmpeg (if required by the video-processing workflow).
-
-### Install dependencies
-
-Open a terminal and navigate to the project directory:
-
-```bash
-cd xDFAI_for_VSCI
-```
-
-Create and activate a virtual environment if necessary:
-
-```bash
-python -m venv xdfai_env
-source xdfai_env/bin/activate
-```
-
-Install the required packages:
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Use a compatible TensorFlow/Keras environment. If you already have a working GPU environment, avoid replacing its TensorFlow installation unnecessarily.
-
-## 4. Dataset Preparation
-
-This project uses the QUFVD dataset.
-
-The dataset is not included in this GitHub repository. Obtain it from its official source and follow the dataset's terms of use.
-
-The expected dataset should contain the appropriate training, validation and testing frame directories.
-
-For example:
+The expected dataset structure is:
 
 ```text
-QUFVD/
+IFrameForEvalution20Class/
 │
 ├── FrameDatabaseTraining/
 │
@@ -94,34 +43,74 @@ QUFVD/
 └── FrameDatabaseTesting/
 ```
 
-The dataset paths must match the paths configured in the relevant scripts.
+The dataset must be downloaded separately. It is not included in this repository.
 
-## 5. Train the VSCI Model
+### 2.2 Trained Model
 
-Before generating explanations, train the camera identification model using the training component of the VSCI project.
+A trained VSCI classification model is required before extracting SHAP explanations.
 
-The trained model should classify frames into the required camera-model classes.
+The original camera identification implementation is available at:
 
-After training, select the desired trained checkpoint.
+[Source Camera Device Identification GitHub Repository](https://github.com/bgswaroop/scd-videos)
 
-For example:
+Research paper:
 
-```text
-results/
-└── models/
-    └── mobile_10camera/
-        └── fm-e00001.h5
+[Source Camera Device Identification from Videos](https://link.springer.com/article/10.1007/s42979-022-01202-0)
+
+Train the model using the VSCI training implementation or use a compatible pretrained checkpoint.
+
+You must know the checkpoint path before proceeding.
+
+**Important:** The SHAP extraction stage does not train the classification model. It explains predictions made by an already-trained model.
+
+## 3. Environment Setup
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/kkavyashree988-ai/VSCI.git
+cd VSCI/xDFAI_for_VSCI
 ```
 
-The checkpoint shown above is an example. Use the actual checkpoint produced by your training workflow.
-
-## 6. Configure the Explainability Pipeline
-
-Navigate to:
+Alternatively, if you already downloaded the project, navigate to the directory:
 
 ```bash
 cd xDFAI_for_VSCI
 ```
 
-Check the configuration and model-loading scripts:
+### Step 2: Create a Python environment
 
+```bash
+python -m venv xdfai_env
+source xdfai_env/bin/activate
+```
+
+### Step 3: Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Use compatible TensorFlow, Keras and SHAP versions. If you already have a working GPU environment, do not unnecessarily replace its existing TensorFlow installation.
+
+## 4. Configure the Project
+
+Before running SHAP extraction, configure the paths in the relevant Python scripts.
+
+Open:
+
+```bash
+nano extract_original_shap.py
+```
+
+Locate and configure the following variables:
+
+| Variable | Purpose |
+|---|---|
+| `classifier_path` | Path to the trained classification model |
+| `save_dir` | Directory where SHAP extraction results are saved |
+
+Set these variables to the actual paths on your computer.
+
+Also verify that the model architecture, custom layers, input
