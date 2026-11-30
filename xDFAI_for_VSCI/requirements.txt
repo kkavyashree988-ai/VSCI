@@ -1,0 +1,18 @@
+# SHAP / xDFAI project. Python 3.10-3.12 recommended (TensorFlow 2.17 supports 3.9-3.12).
+# FIXES vs the original file:
+#  * original listed keras==3.6.0 AND keras==3.4.1 (pip: "Double requirement given");
+#  * numpy==2.2.6 conflicts with tensorflow==2.17.0 (needs numpy<2.0) -> numpy==1.26.4;
+#  * openpyxl was missing (pandas read_excel/to_excel need it).
+tensorflow==2.17.0
+keras==3.6.0
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+scikit_learn==1.6.1
+matplotlib==3.10.3
+seaborn==0.13.2
+Pillow==11.2.1
+opencv_python==4.10.0.84
+shap==0.47.1
+openpyxl==3.1.5
+tqdm==4.66.4

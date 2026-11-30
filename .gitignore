@@ -163,3 +163,7 @@ test_100_frames/
 # Generated images and diagnostics
 *.png
 *_faithfulness.json
+
+# xDFAI generated files
+xDFAI_for_VSCI/shap_work/
+xDFAI_for_VSCI/__pycache__/
